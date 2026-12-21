@@ -4,7 +4,6 @@ import type { SWType } from '@vite-pwa/workbox-build/types'
 import type { UserConfig } from 'vitepress'
 import type { PwaOptions, VitePressExperimentalOptions } from './types.ts'
 import path from 'node:path'
-import { generateRegisterSW } from '@unplugin-pwa/core/generate-register-sw'
 import { createVitePWAContext } from '@unplugin-pwa/vite/vite-context'
 import { escapeStringRegexp } from './utils.ts'
 
@@ -109,31 +108,45 @@ export function createVitePressPWAContext<
 
   const consumerTransformHead = config.transformHead
 
+  let inlineRegisterSW: string | undefined
+
+  async function generateInlineRegisterSW(): Promise<string> {
+    if (!inlineRegisterSW) {
+      inlineRegisterSW = await ctx.customPwaAssetResolver('register-sw')
+    }
+    return inlineRegisterSW
+  }
+
   config.transformHead = async (vpCtx) => {
     const head = (await consumerTransformHead?.(vpCtx)) ?? []
 
     const assetsGenerator = await ctx.pwaAssetsGenerator
     if (assetsGenerator) {
       const htmlAssets = assetsGenerator.resolveHtmlAssets()
-      if (htmlAssets.themeColor)
+      if (htmlAssets.themeColor) {
         head.push(['meta', { name: 'theme-color', content: htmlAssets.themeColor.content }])
-      for (const link of htmlAssets.links)
+      }
+      for (const link of htmlAssets.links) {
         head.push(['link', { ...link }])
+      }
     }
 
     const webManifestData = ctx.webManifestData()
     if (webManifestData) {
       const href = webManifestData.href
-      if (webManifestData.useCredentials)
+      if (webManifestData.useCredentials) {
         head.push(['link', { rel: 'manifest', href, crossorigin: 'use-credentials' }])
-      else
+      }
+      else {
         head.push(['link', { rel: 'manifest', href }])
+      }
     }
 
     const registerSWData = await ctx.registerSWData()
     if (registerSWData && registerSWData.shouldRegisterSW) {
       if (registerSWData.mode === 'inline') {
-        const content = await generateRegisterSW(ctx)
+        // generate inline code only once: inject the content on every page
+        const content = await generateInlineRegisterSW()
         if (registerSWData.module) {
           head.push([
             'script',
