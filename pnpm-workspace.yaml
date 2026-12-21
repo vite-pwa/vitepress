@@ -48,9 +48,9 @@ catalogs:
     eslint: ^10.17.0
     eslint-plugin-antfu: ^3.3.2
   pwa:
-    '@unplugin-pwa/core': ^0.0.10
-    '@unplugin-pwa/inspector': ^0.0.10
-    '@unplugin-pwa/vite': ^0.0.10
+    '@unplugin-pwa/core': ^0.0.13
+    '@unplugin-pwa/inspector': ^0.0.13
+    '@unplugin-pwa/vite': ^0.0.13
     '@vite-pwa/assets-generator': ^2.0.0
     '@vite-pwa/workbox-build': ^8.0.15
     '@vite-pwa/workbox-swkit': ^8.0.15
