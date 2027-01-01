@@ -1,8 +1,10 @@
 node_modules
 .DS_Store
 dist
+dist-custom
 dev-dist
 # intellij stuff
 .idea/
+examples/pwa-docs-assets-generator/.vitepress
 examples/*/.vitepress/cache/
 examples/*/.vitepress/dist/

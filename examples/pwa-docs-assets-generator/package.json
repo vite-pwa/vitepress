@@ -1,0 +1,26 @@
+{
+  "name": "pwa-docs-assets-generator",
+  "type": "module",
+  "version": "0.0.0",
+  "private": "true",
+  "scripts": {
+    "dev:dual": "DUAL_SW=true vitepress dev docs",
+    "dev:classic": "vitepress dev docs",
+    "build:classic": "vitepress build docs",
+    "build:dual": "DUAL_SW=true vitepress build docs",
+    "build:outdir": "vitepress build docs --outDir .vitepress/dist-custom",
+    "build:outdir-c": "pnpm -C docs vitepress build --outDir .vitepress/dist-custom",
+    "preview:dual": "nr build:dual && vitepress serve docs",
+    "preview:classic": "nr build:classic && vitepress serve docs",
+    "https:classic": "nr build:classic && serve docs/.vitepress/dist",
+    "https:dual": "nr build:dual && serve docs/.vitepress/dist",
+    "https:outdir": "nr build:outdir && serve .vitepress/dist-custom",
+    "https:outdir-c": "nr build:outdir-c && serve docs/.vitepress/dist-custom"
+  },
+  "devDependencies": {
+    "@vite-pwa/vitepress": "workspace:*",
+    "https-localhost": "catalog:utils",
+    "magicast": "catalog:utils",
+    "typescript": "catalog:typescript"
+  }
+}
