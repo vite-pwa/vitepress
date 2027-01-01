@@ -192,6 +192,11 @@ export function createVitePressPWAContext<
 
   config.buildEnd = async (siteConfig) => {
     await consumerBuildEnd?.(siteConfig)
+    // generate assets for PWA
+    const pwaAssetsGenerator = await ctx.pwaAssetsGenerator
+    if (pwaAssetsGenerator) {
+      await pwaAssetsGenerator.generate()
+    }
     if (!ctx.resolvedOptions.disable) {
       // add pages to allowlist: any page that is not in the allowlist will not work offline
       if (ctx.strategy === 'generate-sw' && ctx.vitepress.experimental.includeAllowlist) {
