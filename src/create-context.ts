@@ -36,7 +36,7 @@ export function createVitePressPWAContext<
     },
   ) as VitePressPWAContext<UserStrategy, T>
 
-  ctx.configurePWAOptions = (_, viteResolvedConfig) => {
+  ctx.configurePWAOptions = (forClient, viteResolvedConfig) => {
     const vp = ctx.consumerOptions as PwaOptions<UserStrategy, T>
     if (vp.experimental?.includeAllowlist) {
       // const vp = ctx.consumerOptions as PwaOptions<UserStrategy, T>
@@ -78,6 +78,18 @@ export function createVitePressPWAContext<
       })
     }
 
+    // use the user configuration to make it accessible from the SSR build
+    // VP doesn't propagate --outDir to the user config
+    // VP overrides consumer options with CLI options, and so we only need to
+    // update the consumer outDir with the outDir resolved and configured at Vite
+    // viteResolvedConfig.build.outDir for SSR using .temp folder
+    if (forClient) {
+      config.outDir = viteResolvedConfig.build.outDir
+    }
+
+    // update rootDir, required to resolve the pwa assets config file path when configured
+    ctx.rootDir = viteResolvedConfig.root
+    // reuse the config.outDir from client at SSR build
     const outDir = config.outDir ?? '.vitepress/dist'
     const immutableAssets = config.assetsDir
       ? config.assetsDir
@@ -89,9 +101,10 @@ export function createVitePressPWAContext<
     ctx.resolvedOptions.scope = base
 
     if (ctx.resolvedOptions.pwaAssets) {
-      const publicDir = typeof config.vite?.publicDir === 'string'
-        ? path.resolve(config.vite.publicDir)
-        : path.resolve('public')
+      // resolve using vite config root when missing
+      const publicDir = viteResolvedConfig.publicDir
+        ? path.resolve(viteResolvedConfig.publicDir)
+        : path.resolve(viteResolvedConfig.root, 'public')
       ctx.resolvedOptions.pwaAssets.integration = {
         baseUrl: base,
         publicDir,
@@ -192,6 +205,11 @@ export function createVitePressPWAContext<
 
   config.buildEnd = async (siteConfig) => {
     await consumerBuildEnd?.(siteConfig)
+    // generate assets for PWA
+    const pwaAssetsGenerator = await ctx.pwaAssetsGenerator
+    if (pwaAssetsGenerator) {
+      await pwaAssetsGenerator.generate()
+    }
     if (!ctx.resolvedOptions.disable) {
       // add pages to allowlist: any page that is not in the allowlist will not work offline
       if (ctx.strategy === 'generate-sw' && ctx.vitepress.experimental.includeAllowlist) {
