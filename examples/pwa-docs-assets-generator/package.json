@@ -10,6 +10,8 @@
     "build:dual": "DUAL_SW=true vitepress build docs",
     "build:outdir": "vitepress build docs --outDir .vitepress/dist-custom",
     "build:outdir-c": "pnpm -C docs vitepress build --outDir .vitepress/dist-custom",
+    "build:outdir2": "CUSTOM_OUT_DIR=dist-custom1 vitepress build docs --outDir .vitepress/dist-custom",
+    "build:outdir2-c": "CUSTOM_OUT_DIR=dist-custom1 pnpm -C docs vitepress build --outDir .vitepress/dist-custom",
     "build:dist-custom-1": "CUSTOM_OUT_DIR=dist-custom1 vitepress build docs",
     "build:dist-custom-2": "CUSTOM_OUT_DIR=dist-custom2 pnpm -C docs vitepress build",
     "preview:dual": "nr build:dual && vitepress serve docs",
@@ -18,6 +20,8 @@
     "https:dual": "nr build:dual && serve docs/.vitepress/dist",
     "https:outdir": "nr build:outdir && serve .vitepress/dist-custom",
     "https:outdir-c": "nr build:outdir-c && serve docs/.vitepress/dist-custom",
+    "https:outdir2": "nr build:outdir2 && serve .vitepress/dist-custom",
+    "https:outdir2-c": "nr build:outdir2c && serve docs/.vitepress/dist-custom",
     "https:dist-custom-1": "nr dist-custom-1 && serve docs/dist-custom1",
     "https:dist-custom-2": "nr dist-custom-2 && serve docs/dist-custom2"
   },

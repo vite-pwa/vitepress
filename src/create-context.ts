@@ -78,16 +78,13 @@ export function createVitePressPWAContext<
       })
     }
 
-    // use the user configuration to make it accessible from the SSR build, preserving
-    // the user configuration: VP doesn't propagate --outDir to the user config
+    // use the user configuration to make it accessible from the SSR build
+    // VP doesn't propagate --outDir to the user config
+    // VP overrides consumer options with CLI options, and so we only need to
+    // update the consumer outDir with the outDir resolved and configured at Vite
     // viteResolvedConfig.build.outDir for SSR using .temp folder
     if (forClient) {
-      if (config.outDir) {
-        config.outDir = path.resolve(viteResolvedConfig.root, config.outDir)
-      }
-      else {
-        config.outDir = viteResolvedConfig.build.outDir
-      }
+      config.outDir = viteResolvedConfig.build.outDir
     }
 
     // update rootDir, required to resolve the pwa assets config file path when configured
