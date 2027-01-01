@@ -21,9 +21,9 @@
     "https:outdir": "nr build:outdir && serve .vitepress/dist-custom",
     "https:outdir-c": "nr build:outdir-c && serve docs/.vitepress/dist-custom",
     "https:outdir2": "nr build:outdir2 && serve .vitepress/dist-custom",
-    "https:outdir2-c": "nr build:outdir2c && serve docs/.vitepress/dist-custom",
-    "https:dist-custom-1": "nr dist-custom-1 && serve docs/dist-custom1",
-    "https:dist-custom-2": "nr dist-custom-2 && serve docs/dist-custom2"
+    "https:outdir2-c": "nr build:outdir2-c && serve docs/.vitepress/dist-custom",
+    "https:dist-custom-1": "nr build:dist-custom-1 && serve docs/dist-custom1",
+    "https:dist-custom-2": "nr build:dist-custom-2 && serve docs/dist-custom2"
   },
   "devDependencies": {
     "@vite-pwa/vitepress": "workspace:*",
