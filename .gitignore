@@ -2,6 +2,8 @@ node_modules
 .DS_Store
 dist
 dist-custom
+dist-custom1
+dist-custom2
 dev-dist
 # intellij stuff
 .idea/

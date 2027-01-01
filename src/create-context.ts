@@ -82,7 +82,12 @@ export function createVitePressPWAContext<
     // the user configuration: VP doesn't propagate --outDir to the user config
     // viteResolvedConfig.build.outDir for SSR using .temp folder
     if (forClient) {
-      config.outDir ??= viteResolvedConfig.build.outDir
+      if (config.outDir) {
+        config.outDir = path.resolve(viteResolvedConfig.root, config.outDir)
+      }
+      else {
+        config.outDir = viteResolvedConfig.build.outDir
+      }
     }
 
     // update rootDir, required to resolve the pwa assets config file path when configured

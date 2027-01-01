@@ -6,6 +6,7 @@ import { defineConfig } from 'vitepress'
 const swType = process.env.DUAL_SW === 'true' ? 'classic-and-module' : 'classic'
 
 const base = '/' // '/vite-plugin-pwa/'
+const outDir = process.env.CUSTOM_OUT_DIR ? process.env.CUSTOM_OUT_DIR : undefined
 
 export default withPwa(defineConfig({
   vite: {
@@ -15,6 +16,7 @@ export default withPwa(defineConfig({
     },
     plugins: [DevTools()],
   },
+  outDir,
   base,
   lang: 'en-US',
   title: 'VitePress PWA',
